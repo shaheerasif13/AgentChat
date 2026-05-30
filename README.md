@@ -26,6 +26,15 @@ alembic upgrade head
 uvicorn app.main:app --reload
 ```
 
+### Tests
+ 
+```bash
+export TEST_DATABASE_URL=postgresql+asyncpg://postgres:postgres@localhost:5432/AgentChatTest
+pytest -q
+```
+ 
+Tokens for local calls: `python -c "from app.core.security import mint_token; print(mint_token(1,1))"`.
+
 ## API
 
 | Method | Path                                                | Purpose                                                |
