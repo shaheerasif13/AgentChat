@@ -17,7 +17,9 @@ Python 3.12 · FastAPI · SQLAlchemy 2.0 (async) + asyncpg · Alembic · Pydanti
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
-createdb AgentChat # Postgres
+# Postgres
+createdb AgentChat
+createdb AgentChatTest
 
 cp .env.example .env
 export APP_DATABASE_URL=postgresql+asyncpg://postgres:postgres@localhost:5432/AgentChat
@@ -27,12 +29,12 @@ uvicorn app.main:app --reload
 ```
 
 ### Tests
- 
+
 ```bash
 export TEST_DATABASE_URL=postgresql+asyncpg://postgres:postgres@localhost:5432/AgentChatTest
 pytest -q
 ```
- 
+
 Tokens for local calls: `python -c "from app.core.security import mint_token; print(mint_token(1,1))"`.
 
 ## API
